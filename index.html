@@ -10,6 +10,15 @@
 <meta property="og:description" content="We check whether quantum circuit optimizers' outputs still compute what their inputs did, and publish every result with its data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ohrf.favas.dev/">
+<meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://ohrf.favas.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Horizon Research Foundry: checked results on quantum circuit optimizers">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,52 +56,361 @@
   ]
 }
 </script>
+<link rel="preload" href="fonts/instrument-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ink:#191919;--ink2:#555;--line:#e3e3e3;--blue:#257de0;--tint:#eef5fd}
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
-main{max-width:760px;margin:0 auto;padding:48px 22px 64px}
-h1{font-size:30px;line-height:1.2;margin:0 0 10px}h2{font-size:21px;margin:40px 0 12px}
-.lead{font-size:19px;color:var(--ink2);margin:0 0 22px}
-a{color:var(--blue)}
-.r{border-top:1px solid var(--line);padding:16px 0}.r h3{font-size:17px;margin:0 0 4px}.r p{margin:0;color:var(--ink2)}
-.n{display:inline-block;min-width:26px;font-weight:700;color:var(--blue)}
-.box{background:var(--tint);border-radius:10px;padding:16px 18px;margin:20px 0}
-table{border-collapse:collapse;width:100%;font-size:15px}td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
-footer{margin-top:48px;font-size:14px;color:var(--ink2)}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-var.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif Fallback";src:local("Times New Roman");ascent-override:117.94%;descent-override:36.93%;line-gap-override:0%;size-adjust:83.94%}
+@font-face{font-family:"IBM Plex Sans Fallback";src:local("Arial");ascent-override:101.32%;descent-override:27.18%;line-gap-override:0%;size-adjust:101.17%}
+@font-face{font-family:"IBM Plex Mono Fallback";src:local("Arial");ascent-override:76.16%;descent-override:20.43%;line-gap-override:0%;size-adjust:134.59%}
+:root{color-scheme:light dark;--paper:#f2efe8;--wash:#eae6dc;--rule:#d9d4ca;--ink:#111;--muted:#55514a;--accent:#a8340c;--signal:#ff4f1f;--gain:#1f6f5c;
+--serif:"Instrument Serif","Instrument Serif Fallback",Georgia,serif;--sans:"IBM Plex Sans","IBM Plex Sans Fallback",system-ui,sans-serif;--mono:"IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){body{background-blend-mode:screen}:root{--paper:#141413;--wash:#1e1d1b;--rule:#34322d;--ink:#ecebe6;--muted:#b3b1a9;--accent:#ff8f66;--signal:#ff6a3d;--gain:#6fc3ab}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-blend-mode:multiply;color:var(--ink);font:18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+[id]{scroll-margin-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--muted)}
+a:hover{text-decoration-color:var(--ink);text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1120px;margin:0 auto;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 16px;z-index:20}
+.skip:focus{left:8px}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:52px}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:24px/1 var(--serif);text-decoration:none}
+.logo svg{width:20px;height:20px}
+nav ul{display:flex;gap:clamp(14px,3vw,30px);list-style:none;margin:0;padding:0;font:13px/1.4 var(--mono)}
+nav a{display:inline-block;padding:10px 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(8px,2vw,24px)}
+h1{grid-column:1/-1;font-size:clamp(52px,10vw,112px);line-height:.94;letter-spacing:-.02em;max-width:9em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--ink);font:14px/1 var(--mono);text-decoration:none}
+.btn:hover{background:var(--wash);text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{opacity:.86}
+.box{align-self:start;margin:0;background:var(--wash);border-radius:12px;padding:22px 22px 20px}
+.box svg{display:block;width:100%;height:auto;color:var(--ink)}
+.box figcaption{margin-top:14px;font-size:15px;line-height:1.5;color:var(--muted)}
+.statement{font:clamp(28px,3.4vw,42px)/1.18 var(--serif);letter-spacing:-.005em}
+.primer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:0;padding-top:28px}
+.primer h2.k{font:400 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:0;border:0;margin-bottom:10px}
+.primer p{font-size:17px}
+.pic{display:block;width:100%;max-width:260px;height:auto;margin:0 0 14px;color:var(--ink)}
+.band{width:100vw;margin:clamp(8px,2vw,20px) 0 0 calc(50% - 50vw);color:var(--muted)}
+.horizon{display:block;width:100%;height:clamp(130px,18vw,230px)}
+.dusk{color:var(--muted)}
+.horizon.set{height:clamp(90px,11vw,150px)}
+@media (prefers-reduced-motion:no-preference){.band .sun-body{animation:rise 2.6s cubic-bezier(.22,1,.36,1) .2s both}.band .glow{animation:glow 3.2s ease-out .4s both}.band .gates{animation:fade 1.6s ease-out .1s both}}
+@keyframes rise{from{transform:translateY(70px)}to{transform:none}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){h2 .mark g{animation:sunup linear both;animation-timeline:view();animation-range:entry 10% cover 40%}.dusk .sun-body{animation:sundown linear both;animation-timeline:view();animation-range:entry 0% cover 60%}.dusk .stars{animation:fade linear both;animation-timeline:view();animation-range:entry 30% cover 70%}}}
+@keyframes sunup{from{transform:translateY(22px)}to{transform:none}}
+@keyframes sundown{from{transform:translateY(-34px)}to{transform:none}}
+@keyframes glow{from{opacity:0}to{opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+section.sec{padding-top:clamp(40px,6vw,72px)}
+h2{position:relative;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.01em;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+h2 .mark{position:absolute;right:clamp(0px,6vw,64px);bottom:-1px;width:64px;height:40px;color:var(--ink)}
+.row{display:grid;grid-template-columns:10.5rem minmax(0,1fr) 4.5rem;gap:8px 24px;padding:30px 0;border-bottom:1px solid var(--rule)}
+.label{font:13px/1.5 var(--mono);color:var(--muted)}
+.n{display:inline-block;padding:3px 0;font:400 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.n:hover{text-decoration:underline}
+.tag{display:flex;align-items:center;gap:8px;margin-top:4px;font:13px/1.4 var(--mono);color:var(--muted)}
+.tag::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--muted)}
+.tag.found::before{background:var(--accent);border-color:var(--accent)}
+.tag.gain::before{background:var(--gain);border-color:var(--gain)}
+.tag.survey::before{background:var(--ink);border-color:var(--ink)}
+h3{font-size:clamp(25px,2.7vw,31px);line-height:1.14}
+.row .body p{margin-top:10px;font-size:16px;color:var(--muted);max-width:66ch}
+.row .body p.plain{font-size:18px;color:var(--ink);max-width:60ch}
+.words{margin:18px 0 0}
+dl{margin:10px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+dl div{padding:10px 0;border-top:1px solid var(--rule)}
+dt{font:13px/1.6 var(--mono)}
+dd{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.ver{text-align:right}
+.mono{display:inline-block;padding:3px 0;font:14px/1.6 var(--mono);overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-top:14px}
+details{margin-top:14px}
+summary{display:inline-block;padding:5px 0;cursor:pointer;list-style:none;font:14px/1.4 var(--mono);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--muted)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";display:inline-block;margin-left:8px}
+details[open] summary::after{content:"\2212"}
+pre{margin:8px 0 0;padding:16px 18px;background:var(--wash);border-radius:8px;font:13px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{margin-top:8px;min-height:32px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:inherit;font:13px/1 var(--mono);cursor:pointer}
+.copy:hover{background:var(--wash)}
+.indent{margin-left:calc(10.5rem + 24px);padding-top:28px}
+.indent>p{max-width:62ch}
+code{font-family:var(--mono);font-size:.88em;background:var(--wash);padding:2px 6px;border-radius:4px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px}
+th,td{text-align:left;vertical-align:baseline;padding:10px 0;border-top:1px solid var(--rule)}
+tr:last-child th,tr:last-child td{border-bottom:1px solid var(--rule)}
+th{width:13rem;padding-right:16px;font:13px/1.5 var(--mono);color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--rule);text-wrap:pretty}
+.steps li::before{content:counter(s,decimal-leading-zero);font:13px/1.9 var(--mono);color:var(--muted)}
+.steps span{max-width:62ch}
+.glance{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:26px 0 0;padding:0;border-bottom:1px solid var(--rule)}
+.glance li+li{border-left:1px solid var(--rule)}
+.glance a{display:flex;flex-direction:column;height:100%;padding:4px 14px 20px;text-decoration:none}
+.glance li:first-child a{padding-left:0}
+.glance a:hover .big{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.glance .rn{font:12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.glance .tag{margin-top:2px}
+.glance .big{display:block;margin:12px 0 6px;font:clamp(30px,3.2vw,40px)/1 var(--serif);letter-spacing:-.01em}
+.glance .what{font-size:14px;line-height:1.4;color:var(--muted)}
+.fig{margin:22px 0 4px}
+.waffle,.dots{display:grid;gap:3px}
+.waffle{grid-template-columns:repeat(25,minmax(0,1fr));max-width:400px}
+.dots{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:250px}
+.waffle i,.dots i,.key .k::before{display:block;aspect-ratio:1;border-radius:2px;background:var(--muted);opacity:.7}
+.waffle i.b,.key .b::before{background:var(--accent);opacity:1}
+.waffle i.m,.key .m::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--accent);opacity:1}
+.dots i,.key .no::before,.key .ex::before,.key .ot::before{border-radius:50%}
+.dots i.no,.key .no::before{background:var(--ink);opacity:1}
+.dots i.ex,.key .ex::before{background:var(--gain);opacity:1}
+.dots i.ot,.key .ot::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted);opacity:1}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font:13px/1.5 var(--mono);color:var(--muted)}
+.key .k{display:inline-flex;align-items:center;gap:8px}
+.key .k::before{content:"";width:11px;flex:none}
+.key .r::before{border-radius:50%;background:var(--gain);opacity:1}
+.key .g::before{width:0;height:14px;aspect-ratio:auto;border-left:1.5px dashed var(--ink);background:none;border-radius:0;opacity:1}
+.ratio{display:block;width:100%;max-width:420px;height:auto;color:var(--ink)}
+.ratio .t{font:12px var(--mono);fill:var(--muted)}
+.ratio .t.b{font-size:14px;fill:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 18px;list-style:none;margin:30px 0 40px;padding:0;counter-reset:f;isolation:isolate}
+.flow li{position:relative;counter-increment:f;padding-top:50px}
+.flow li::before{content:counter(f);position:absolute;top:0;left:0;display:grid;place-items:center;width:34px;height:34px;border:1.2px solid var(--ink);border-radius:4px;background:var(--paper);font:13px/1 var(--mono)}
+.flow li::after{content:"";position:absolute;z-index:-1;top:17px;left:0;right:-18px;border-top:1.2px solid var(--ink)}
+.flow li:last-child::after{right:0;border-top-style:dashed}
+.flow li.c::before{border-color:var(--accent);border-width:2px;border-radius:50%;color:var(--accent)}
+.flow b{display:block;font:400 22px/1.15 var(--serif)}
+.flow span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:var(--muted);max-width:24ch}
+footer{margin-top:clamp(48px,7vw,96px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;padding-top:32px;padding-bottom:44px;font-size:14px;color:var(--muted)}
+footer p{max-width:44ch}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;margin:0;padding:0;color:var(--ink)}
+footer a{display:inline-block;padding:3px 0}
+footer ul a,footer p a{font:13px/1.6 var(--mono)}
+@media (max-width:860px){.hero,.primer{grid-template-columns:minmax(0,1fr)}.primer>div+div{padding-top:20px;border-top:1px solid var(--rule)}.primer{gap:20px}}
+@media (max-width:860px){.glance{grid-template-columns:repeat(3,minmax(0,1fr))}.glance li:nth-child(4){border-left:0}.glance li:nth-child(4) a{padding-left:0}.glance li:nth-child(n+4){border-top:1px solid var(--rule)}
+.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:4px 0 22px 52px;min-height:34px}.flow li::after{top:0;bottom:0;left:17px;right:auto;border-top:0;border-left:1.2px solid var(--ink)}.flow li:last-child::after{bottom:auto;height:34px;border-left-style:dashed}.flow span{max-width:52ch}}
+@media (max-width:520px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.glance li:nth-child(n){border-left:0;border-top:1px solid var(--rule)}.glance li:nth-child(-n+2){border-top:0}.glance li:nth-child(even){border-left:1px solid var(--rule)}.glance li a{padding-left:0}.glance li:nth-child(even) a{padding-left:14px}}
+@media (max-width:760px){
+.row{grid-template-columns:minmax(0,1fr);padding:24px 0}
+.row .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.row .meta .tag{margin-top:0}
+.ver{text-align:left}
+.indent{margin-left:0;padding-top:22px}
+.steps li{grid-template-columns:2.25rem minmax(0,1fr);gap:0 12px;padding:18px 0}
+body{font-size:17px}
+dl{grid-template-columns:minmax(0,1fr)}
+.row .body p.plain{font-size:17px}
+}
+@media (max-width:520px){
+table,tbody,tr,th,td{display:block;width:auto}
+tr{border-top:1px solid var(--rule);padding:10px 0 6px}
+tr:last-child{border-bottom:1px solid var(--rule)}
+th,td,tr:last-child th,tr:last-child td{border:0;padding:0}
+}
+@media (max-width:359px){.logo span{display:none}.logo{min-width:32px}}
+@media print{body{background:#fff}.band,.dusk,h2 .mark{display:none}.glance a,.flow li{break-inside:avoid}.waffle i,.dots i,.key .k::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}:root{--paper:#fff;--ink:#000;--muted:#333;--wash:#f4f4f4}.top,.actions,.copy,.skip,summary{display:none}details>*{display:block}.row,.steps li{break-inside:avoid}}
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="logo" href="#main" aria-label="OHRF, top of page"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><rect y="3" width="20" height="2.6" rx="1.3"/><rect y="8.7" width="20" height="2.6" rx="1.3"/><rect y="14.4" width="20" height="2.6" rx="1.3"/></g></svg><span>OHRF</span></a>
+<nav aria-label="Sections"><ul><li><a href="#paper">Paper</a></li><li><a href="#results">Results</a></li><li><a href="#check">Verify</a></li><li><a href="#method">Method</a></li></ul></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<div class="hero">
 <h1>Open Horizon Research Foundry</h1>
-<p class="lead">We check whether the circuits that quantum optimizers return still compute what their inputs did. Each test has its rule fixed in advance, every output circuit is checked for equivalence with its input, and every result is published with its data, including the tests where nothing wins.</p>
+<div>
+<p class="statement">A shorter quantum circuit is only better if it still computes the same thing. We check that it does, and we publish what we find.</p>
+<p class="actions"><a class="btn solid" href="https://doi.org/10.5281/zenodo.24969082">Read the paper</a><a class="btn" href="https://github.com/heyfavas-cell/ohrf-results">Code and data</a></p>
+</div>
+<figure class="box"><svg viewBox="0 0 372 96" role="img" aria-label="Circuit identity: Hadamard gates on both wires, a CNOT, then Hadamard gates again, is the same operation as one CNOT with control and target swapped.">
+<g stroke="currentColor" stroke-width="1.4" fill="none">
+<path d="M4 26H220M4 70H220M284 26H368M284 70H368"/>
+<path d="M112 26V79M326 70V17"/>
+<circle cx="112" cy="70" r="9"/><circle cx="326" cy="26" r="9"/>
+</g>
+<g fill="currentColor"><circle cx="112" cy="26" r="4.5"/><circle cx="326" cy="70" r="4.5"/></g>
+<g style="fill:var(--wash)" stroke="currentColor" stroke-width="1.4">
+<rect x="30" y="13" width="26" height="26" rx="3"/><rect x="30" y="57" width="26" height="26" rx="3"/>
+<rect x="168" y="13" width="26" height="26" rx="3"/><rect x="168" y="57" width="26" height="26" rx="3"/>
+</g>
+<g fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="14" text-anchor="middle"><text x="43" y="31">H</text><text x="43" y="75">H</text><text x="181" y="31">H</text><text x="181" y="75">H</text></g>
+<g style="stroke:var(--accent)" stroke-width="2.4" stroke-linecap="round"><path d="M241 40H263M241 48H263M241 56H263"/></g>
+</svg><figcaption>Five operations on the left, one on the right. Both do exactly the same job.</figcaption></figure>
+</div>
 
-<div class="box"><b>In one line:</b> a shorter quantum circuit is only better if it still computes the same thing. We check that it does, and we publish what we find.</div>
+<div class="band"><svg class="horizon" viewBox="0 0 1200 230" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"><defs><radialGradient id="skyr" cx="930" cy="204" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".2"/><stop offset=".45" style="stop-color:var(--accent)" stop-opacity=".06"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient></defs><rect class="sky" width="1200" height="204" fill="url(#skyr)"/><g class="glow" fill="none" style="stroke:var(--accent)"><circle cx="930" cy="204" r="96" stroke-width="1" opacity="0.22"/><circle cx="930" cy="204" r="138" stroke-width="1" opacity="0.14"/><circle cx="930" cy="204" r="184" stroke-width="1" opacity="0.08"/><circle cx="930" cy="204" r="236" stroke-width="1" opacity="0.045"/></g><g class="wires" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"><path d="M0 30L930 204"/><path d="M0 66L930 204"/><path d="M0 102L930 204"/><path d="M0 138L930 204"/><path d="M0 174L930 204"/></g><g class="gates" stroke="currentColor" stroke-width="1.1" style="fill:var(--paper)"><rect x="80.1" y="34.5" width="25.8" height="25.8" rx="3.6"/><rect x="240.1" y="66.0" width="22.1" height="22.1" rx="3.1"/><rect x="418.9" y="101.1" width="17.9" height="17.9" rx="2.5"/><rect x="136.6" y="75.8" width="24.5" height="24.5" rx="3.4"/><rect x="324.8" y="105.6" width="20.1" height="20.1" rx="2.8"/><rect x="61.3" y="97.0" width="26.2" height="26.2" rx="3.7"/><rect x="193.0" y="112.9" width="23.2" height="23.2" rx="3.2"/><circle cx="372.0" cy="142.8" r="4.2" style="fill:currentColor"/><rect x="531.8" y="153.5" width="15.2" height="15.2" rx="2.1"/><circle cx="279.0" cy="157.8" r="4.7" style="fill:currentColor"/><rect x="456.5" y="162.5" width="17.0" height="17.0" rx="2.4"/><rect x="117.7" y="165.7" width="24.9" height="24.9" rx="3.5"/><rect x="400.0" y="178.0" width="18.3" height="18.3" rx="2.6"/></g><clipPath id="hzr"><rect x="0" y="0" width="1200" height="204"/></clipPath><g class="sun" clip-path="url(#hzr)"><g class="sun-body" fill="none" style="stroke:var(--accent)" stroke-width="2"><circle cx="930" cy="204" r="58" style="fill:var(--wash)"/><path d="M930 146V204M872 204H988"/></g></g><path d="M0 204H1200" stroke="currentColor" stroke-width="1.2"/><g stroke="currentColor" stroke-width="1" opacity=".22"><path d="M0 212H1200" stroke-dasharray="2 10"/><path d="M0 219H1200" stroke-dasharray="2 16"/><path d="M0 225H1200" stroke-dasharray="2 24"/></g></svg></div>
 
-<h2>Paper</h2>
-<div class="r"><h3>Do Quantum Circuit Optimizer Papers Report Output Checks? A Survey of 40 Papers and a Check of 201 Published Circuits</h3><p>Preprint, December 2026. Results 4 and 5 written up with methods, threats to validity and four reporting items for optimizer papers. <a href="https://doi.org/10.5281/zenodo.24969082">doi.org/10.5281/zenodo.24969082</a></p></div>
+<div class="primer">
+<div><svg class="pic" viewBox="0 0 240 92" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 24H232"/><path d="M8 50H232"/><path d="M8 76H232"/><rect x="23.0" y="17.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="23.0" y="69.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="55.0" y="43.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="89.0" y="17.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="121.0" y="69.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="143.0" y="43.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="175.0" y="17.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="199.0" y="69.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><path d="M112 24V50"/><circle cx="112" cy="24" r="3" style="fill:currentColor"/><circle cx="112" cy="50" r="6"/><path d="M112 44V56M106 50H118"/></g><g style="stroke:var(--accent)" stroke-width="1.3" stroke-linecap="round"><path d="M30 12V7M35 14L38 10M25 14L22 10"/></g><g style="stroke:var(--accent)" stroke-width="1.3" stroke-linecap="round"><path d="M128 64V59M133 66L136 62M123 66L120 62"/></g><g style="stroke:var(--accent)" stroke-width="1.3" stroke-linecap="round"><path d="M182 12V7M187 14L190 10M177 14L174 10"/></g></svg><h2 class="k">The problem</h2><p>A quantum computer runs a program called a circuit: a list of small operations. Each one can add an error, so a circuit with fewer operations usually gives a better answer.</p></div>
+<div><svg class="pic" viewBox="0 0 240 92" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 26H140"/><rect x="21.0" y="19.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="49.0" y="19.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="77.0" y="19.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="105.0" y="19.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><path d="M148 26h12m-4-4 4 4-4 4"/><polyline points="170.0,26.0 172.0,22.5 174.0,19.7 176.0,18.2 178.0,18.2 180.0,19.7 182.0,22.5 184.0,26.0 186.0,29.5 188.0,32.3 190.0,33.8 192.0,33.8 194.0,32.3 196.0,29.5 198.0,26.0 200.0,22.5 202.0,19.7 204.0,18.2 206.0,18.2 208.0,19.7 210.0,22.5 212.0,26.0 214.0,29.5 216.0,32.3 218.0,33.8 220.0,33.8 222.0,32.3 224.0,29.5 226.0,26.0 228.0,22.5 230.0,19.7 232.0,18.2"/><path d="M8 68H80"/><rect x="21.0" y="61.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="49.0" y="61.0" width="14" height="14" rx="2" style="stroke:var(--accent);fill:var(--paper)"/><path d="M148 68h12m-4-4 4 4-4 4"/></g><g fill="none" style="stroke:var(--accent)" stroke-width="1.4"><polyline points="170.0,61.5 172.0,65.8 174.0,71.0 176.0,74.9 178.0,75.9 180.0,73.6 182.0,68.9 184.0,63.8 186.0,60.5 188.0,60.4 190.0,63.4 192.0,68.4 194.0,73.2 196.0,75.8 198.0,75.2 200.0,71.4 202.0,66.3 204.0,61.8 206.0,60.0 208.0,61.5 210.0,65.8 212.0,71.0 214.0,74.9 216.0,75.9 218.0,73.6 220.0,68.9 222.0,63.8 224.0,60.5 226.0,60.4 228.0,63.4 230.0,68.4 232.0,73.2"/></g><path d="M86 68H140" stroke="currentColor" stroke-dasharray="2 5" fill="none"/></svg><h2 class="k">The risk</h2><p>Optimizer tools rewrite circuits to make them shorter. If a rewrite is wrong, the shorter circuit computes something else, and the lower count will not show it.</p></div>
+<div><svg class="pic" viewBox="0 0 240 92" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 24H132"/><rect x="21.0" y="17.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="47.0" y="17.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="73.0" y="17.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="99.0" y="17.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><path d="M8 68H132"/><rect x="33.0" y="61.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><rect x="85.0" y="61.0" width="14" height="14" rx="2" style="fill:var(--paper)"/><path d="M140 24h14q8 0 8 8v28q0 8-8 8h-14"/><path d="M162 46h14"/></g><g fill="none" style="stroke:var(--gain)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="46" r="20"/><path d="M191 46l6 6 12-13"/></g></svg><h2 class="k">What we do</h2><p>We check whether the circuits that quantum optimizers return still compute what their inputs did. Our tests fix their rules in advance (the survey is the exception), every optimizer output we test is checked for equivalence with its input, and every result is published with its data, including the tests where nothing wins.</p></div>
+</div>
 
-<h2>Results</h2>
-<div class="r"><h3><span class="n">4</span>8 of 201 published Quasar output circuits were reported not equivalent to their inputs</h3><p>We ran the equivalence checker QCEC on the 201 published input and output pairs behind the headline results of Quasar (PACMPL 2026). 193 were proven equivalent. The authors traced 7 of the 8 to an angle-printing bug and 1 to a mislabelled input file, so that one is a packaging mistake, not a wrong output. <a href="https://doi.org/10.5281/zenodo.24791045">v3.0</a></p></div>
-<div class="r"><h3><span class="n">5</span>27 of 40 recent optimizer papers state no check of their final outputs</h3><p>We read 40 papers from 2024 to 2026 that propose a circuit optimizer or synthesizer. 4 state an exact check of every output. The count is of what papers say, not a claim that any output is wrong. <a href="https://doi.org/10.5281/zenodo.24791045">v3.0</a></p></div>
-<div class="r"><h3><span class="n">6</span>A pass-order search kept 5.6% fewer CNOTs than GUOQ on small QAOA circuits</h3><p>On 24 fresh QAOA circuits of 5 to 7 qubits, at a 300 s cap: CNOT ratio 0.944 (95% interval 0.911 to 0.978), all 72 outputs checked. The gain is carried by the 5-qubit circuits. <a href="https://doi.org/10.5281/zenodo.24814892">v3.1</a></p></div>
-<div class="r"><h3><span class="n">2</span>An audit of Qiskit, pytket and PyZX found no new wrong output</h3><p>5,888 outputs from 1,472 cases. A positive control afterwards: the checker flagged 46 of 46 known-bad PyZX outputs. <a href="https://doi.org/10.5281/zenodo.23909578">v2.0</a></p></div>
-<div class="r"><h3><span class="n">1</span>Reordering existing passes did not beat GUOQ on 145 QAOA circuits (null)</h3><p>CNOT ratio 1.032 at equal time; the whole interval on the losing side. <a href="https://doi.org/10.5281/zenodo.23906910">v1.0</a></p></div>
-<div class="r"><h3><span class="n">3</span>An automated bug-triage test failed under its own rule</h3><p>The blind human grading the rule required was not done, so the test is a fail whatever the numbers. <a href="https://doi.org/10.5281/zenodo.23909578">v2.0</a></p></div>
+<section class="sec" id="paper" aria-labelledby="paper-h">
+<h2 id="paper-h">Paper<svg class="mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><clipPath id="sm8"><rect width="64" height="39"/></clipPath><g clip-path="url(#sm8)"><circle cx="32" cy="31" r="9" style="fill:var(--paper);stroke:var(--accent)" stroke-width="1.3"/><path d="M32 22V40M23 31H41" style="stroke:var(--accent)" stroke-width="1.3"/></g></svg></h2>
+<article class="row">
+<div class="meta"><span class="label">Zenodo</span></div>
+<div class="body"><h3>Do Quantum Circuit Optimizer Papers Report Output Checks? A Survey of 40 Papers and a Check of 201 Published Circuits</h3><p>Preprint, December 2026. Results 4 and 5 written up with methods, threats to validity and four reporting items for optimizer papers.</p>
+<div class="links"><a class="mono" href="https://doi.org/10.5281/zenodo.24969082">doi.org/10.5281/zenodo.24969082</a><a class="mono" href="https://zenodo.org/records/24969082/files/thachaparamban-optimizer-output-checks.pdf">Download PDF</a></div>
+<details><summary>Cite the paper</summary>
+<pre id="bib-paper">@misc{thachaparamban_2026_24969082,
+  author    = {Thachaparamban, Muhammed Favas},
+  title     = {Do Quantum Circuit Optimizer Papers Report Output Checks? A Survey of 40 Papers and a Check of 201 Published Circuits},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {v1},
+  doi       = {10.5281/zenodo.24969082},
+  url       = {https://doi.org/10.5281/zenodo.24969082},
+}</pre>
+<button class="copy" type="button" data-copy="bib-paper" hidden>Copy</button>
+</details>
+</div>
+</article>
+</section>
 
-<h2>Check it yourself</h2>
-<p>Download the release and run <code>python check_results.py</code>. It needs Python 3 only, ran in 1.9 to 2.3 seconds on our laptop, and recomputes the counts above from the recorded checker answers. It does not re-run the checkers, and Result 3's cases are not public.</p>
+<section class="sec" id="results" aria-labelledby="results-h">
+<h2 id="results-h">Results<svg class="mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><clipPath id="sm24"><rect width="64" height="39"/></clipPath><g clip-path="url(#sm24)"><circle cx="32" cy="15" r="9" style="fill:var(--paper);stroke:var(--accent)" stroke-width="1.3"/><path d="M32 6V24M23 15H41" style="stroke:var(--accent)" stroke-width="1.3"/></g></svg></h2>
+<ol class="glance" aria-label="The six results at a glance"><li><a href="#r4"><span class="rn">Result 4</span><span class="tag found">Problem found</span><span class="big">8 of 201</span><span class="what">published outputs flagged by our check</span></a></li><li><a href="#r5"><span class="rn">Result 5</span><span class="tag survey">Survey</span><span class="big">27 of 40</span><span class="what">papers state no check of their final outputs</span></a></li><li><a href="#r6"><span class="rn">Result 6</span><span class="tag gain">Small gain</span><span class="big">5.6%</span><span class="what">fewer CNOTs than GUOQ, small circuits only</span></a></li><li><a href="#r2"><span class="rn">Result 2</span><span class="tag none">No new error</span><span class="big">5,888</span><span class="what">outputs checked, no new wrong one</span></a></li><li><a href="#r1"><span class="rn">Result 1</span><span class="tag none">No gain</span><span class="big">145</span><span class="what">circuits, no gain over GUOQ</span></a></li><li><a href="#r3"><span class="rn">Result 3</span><span class="tag none">Test failed</span><span class="big">Failed</span><span class="what">under its own rule</span></a></li></ol>
+<details class="words"><summary>What the technical words mean</summary>
+<dl>
+<div><dt>Qubit</dt><dd>The quantum version of a bit.</dd></div>
+<div><dt>Circuit</dt><dd>The program a quantum computer runs, as a list of operations on qubits.</dd></div>
+<div><dt>Optimizer</dt><dd>Software that rewrites a circuit to use fewer operations.</dd></div>
+<div><dt>Equivalent</dt><dd>Two circuits that do exactly the same job on every input.</dd></div>
+<div><dt>CNOT</dt><dd>An operation linking two qubits. On today&rsquo;s hardware it is usually among the most error-prone.</dd></div>
+<div><dt>QAOA</dt><dd>A quantum method for optimization problems, used here as a source of test circuits.</dd></div>
+<div><dt>GUOQ, Quasar</dt><dd>Circuit optimizers from published research.</dd></div>
+<div><dt>Qiskit, pytket, PyZX</dt><dd>Widely used quantum software toolkits.</dd></div>
+<div><dt>QCEC</dt><dd>A tool that checks whether two circuits are equivalent.</dd></div>
+<div><dt>Preprint</dt><dd>A paper shared before other researchers have formally reviewed it.</dd></div>
+</dl>
+</details>
+<article class="row" id="r4" aria-labelledby="r4-h">
+<div class="meta"><a class="n" href="#r4">Result 4</a><span class="tag found">Problem found</span></div>
+<div class="body"><h3 id="r4-h">8 of 201 published Quasar output circuits were reported not equivalent to their inputs</h3><p class="plain">Our check flagged 8 of 201 published outputs. The authors traced them to a printing bug and a mislabelled file.</p><p>We ran the equivalence checker QCEC on the 201 published input and output pairs behind the headline results of Quasar (PACMPL 2026). 193 were proven equivalent. The authors traced 7 of the 8 to an angle-printing bug and 1 to a mislabelled input file, so that one is a packaging mistake, not a wrong output. A newer QCEC (3.12.0, issue 1134) says 9 of the 193 are not equivalent. The counts above follow the plan.</p><figure class="fig"><div class="waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="m"></i></div><figcaption class="key"><span class="k eq">193 proven equivalent</span><span class="k b">7 traced to an angle-printing bug</span><span class="k m">1 mislabelled input file</span></figcaption></figure></div>
+<div class="ver"><a class="mono" href="https://doi.org/10.5281/zenodo.24965179">v3.2</a></div>
+</article>
+<article class="row" id="r5" aria-labelledby="r5-h">
+<div class="meta"><a class="n" href="#r5">Result 5</a><span class="tag survey">Survey</span></div>
+<div class="body"><h3 id="r5-h">27 of 40 recent optimizer papers state no check of their final outputs</h3><p class="plain">Most of the papers we read do not say whether their final results were checked. That does not mean the results are wrong.</p><p>We read 40 papers from 2024 to 2026 that propose a circuit optimizer or synthesizer. 4 state an exact check of every output. The count is of what papers say, not a claim that any output is wrong.</p><figure class="fig"><div class="dots" aria-hidden="true"><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="ex"></i><i class="ex"></i><i class="ex"></i><i class="ex"></i><i class="ot"></i><i class="ot"></i><i class="ot"></i><i class="ot"></i><i class="ot"></i><i class="ot"></i><i class="ot"></i><i class="ot"></i><i class="ot"></i></div><figcaption class="key"><span class="k no">27 state no check of their final outputs</span><span class="k ex">4 state an exact check</span><span class="k ot">the rest</span></figcaption></figure></div>
+<div class="ver"><a class="mono" href="https://doi.org/10.5281/zenodo.24791045">v3.0</a></div>
+</article>
+<article class="row" id="r6" aria-labelledby="r6-h">
+<div class="meta"><a class="n" href="#r6">Result 6</a><span class="tag gain">Small gain</span></div>
+<div class="body"><h3 id="r6-h">A pass-order search kept 5.6% fewer CNOTs than GUOQ on small QAOA circuits</h3><p class="plain">A later test searched for a good order of existing steps and did slightly better than the GUOQ tool, on small problems only.</p><p>On 24 fresh QAOA circuits of 5 to 7 qubits, at a 300 s cap: CNOT ratio 0.944 (95% interval 0.911 to 0.978), all 72 outputs checked. The gain is carried by the 5-qubit circuits.</p><figure class="fig"><svg class="ratio" viewBox="0 0 400 92" aria-hidden="true" focusable="false"><path d="M16 66H384" stroke="currentColor" stroke-width="1" opacity=".5"/><path d="M310.4 14V66" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4"/><text x="316.4" y="24" class="t">GUOQ</text><path d="M92.1 44H256.4M92.1 37V51M256.4 37V51" style="stroke:var(--gain)" stroke-width="1.6"/><circle cx="173.0" cy="44" r="6" style="fill:var(--gain)"/><text x="173.0" y="28" text-anchor="middle" class="t b">0.944</text><text x="92.1" y="84" text-anchor="middle" class="t">0.911</text><text x="256.4" y="84" text-anchor="middle" class="t">0.978</text></svg><figcaption class="key"><span class="k r">CNOT ratio 0.944, 95% interval 0.911 to 0.978</span><span class="k g">Left of the GUOQ line means fewer CNOTs than GUOQ</span></figcaption></figure></div>
+<div class="ver"><a class="mono" href="https://doi.org/10.5281/zenodo.24814892">v3.1</a></div>
+</article>
+<article class="row" id="r2" aria-labelledby="r2-h">
+<div class="meta"><a class="n" href="#r2">Result 2</a><span class="tag none">No new error</span></div>
+<div class="body"><h3 id="r2-h">An audit of Qiskit, pytket and PyZX found no new wrong output</h3><p class="plain">Three widely used toolkits gave no new wrong output in our test. Fed known bad outputs afterwards, the checker flagged all 46, but the audit&rsquo;s rule counted only 32.</p><p>5,888 outputs from 1,472 cases. A positive control afterwards: the checker flagged 46 of 46 known-bad PyZX outputs.</p></div>
+<div class="ver"><a class="mono" href="https://doi.org/10.5281/zenodo.23909578">v2.0</a></div>
+</article>
+<article class="row" id="r1" aria-labelledby="r1-h">
+<div class="meta"><a class="n" href="#r1">Result 1</a><span class="tag none">No gain</span></div>
+<div class="body"><h3 id="r1-h">Reordering existing passes did not beat GUOQ on 145 QAOA circuits (null)</h3><p class="plain">The idea did not work: in this test, reordering existing steps was no better than the GUOQ tool. We publish that too.</p><p>CNOT ratio 1.032 at equal time; the whole interval on the losing side.</p></div>
+<div class="ver"><a class="mono" href="https://doi.org/10.5281/zenodo.23906910">v1.0</a></div>
+</article>
+<article class="row" id="r3" aria-labelledby="r3-h">
+<div class="meta"><a class="n" href="#r3">Result 3</a><span class="tag none">Test failed</span></div>
+<div class="body"><h3 id="r3-h">An automated bug-triage test failed under its own rule</h3><p class="plain">A step our own rule required was not done, so we count the test as failed.</p><p>The blind human grading the rule required was not done, so the test is a fail whatever the numbers.</p></div>
+<div class="ver"><a class="mono" href="https://doi.org/10.5281/zenodo.23909578">v2.0</a></div>
+</article>
+</section>
+
+<section class="sec" id="check" aria-labelledby="check-h">
+<h2 id="check-h">Check it yourself<svg class="mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><clipPath id="sm14"><rect width="64" height="39"/></clipPath><g clip-path="url(#sm14)"><circle cx="32" cy="25" r="9" style="fill:var(--paper);stroke:var(--accent)" stroke-width="1.3"/><path d="M32 16V34M23 25H41" style="stroke:var(--accent)" stroke-width="1.3"/></g></svg></h2>
+<div class="indent">
+<p>Download the release and run <code>python check_results.py</code>. It needs Python 3 only, takes about 4 seconds on our laptop, and recomputes the counts above from the recorded checker answers. It does not re-run the checkers, and Result 3's cases are not public.</p>
 <table>
-<tr><td>Paper</td><td><a href="https://doi.org/10.5281/zenodo.24969082">doi.org/10.5281/zenodo.24969082</a></td></tr>
-<tr><td>Latest release (v3.2)</td><td><a href="https://doi.org/10.5281/zenodo.24965179">doi.org/10.5281/zenodo.24965179</a></td></tr>
-<tr><td>All versions</td><td><a href="https://doi.org/10.5281/zenodo.23906909">doi.org/10.5281/zenodo.23906909</a></td></tr>
-<tr><td>Code and data</td><td><a href="https://github.com/heyfavas-cell/ohrf-results">github.com/heyfavas-cell/ohrf-results</a></td></tr>
-<tr><td>Contact</td><td><a href="mailto:hi@favas.dev">hi@favas.dev</a></td></tr>
+<tr><th scope="row">Paper</th><td><a class="mono" href="https://doi.org/10.5281/zenodo.24969082">doi.org/10.5281/zenodo.24969082</a></td></tr>
+<tr><th scope="row">Latest release (v3.2)</th><td><a class="mono" href="https://doi.org/10.5281/zenodo.24965179">doi.org/10.5281/zenodo.24965179</a></td></tr>
+<tr><th scope="row">All versions</th><td><a class="mono" href="https://doi.org/10.5281/zenodo.23906909">doi.org/10.5281/zenodo.23906909</a></td></tr>
+<tr><th scope="row">Code and data</th><td><a class="mono" href="https://github.com/heyfavas-cell/ohrf-results">github.com/heyfavas-cell/ohrf-results</a></td></tr>
+<tr><th scope="row">Contact</th><td><a class="mono" href="mailto:hi@favas.dev">hi@favas.dev</a></td></tr>
 </table>
+<details><summary>Cite the data</summary>
+<pre id="bib-data">@dataset{thachaparamban_2026_24965179,
+  author    = {Thachaparamban, Muhammed Favas},
+  title     = {Open Horizon Research Foundry: results},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {3.2},
+  doi       = {10.5281/zenodo.24965179},
+  url       = {https://doi.org/10.5281/zenodo.24965179},
+}</pre>
+<button class="copy" type="button" data-copy="bib-data" hidden>Copy</button>
+</details>
+</div>
+</section>
 
-<h2>How we work</h2>
-<p>The rule for each test is written and time-stamped before the run. When a check finds a problem in someone else's work, we tell the authors first and publish their answer with the result. Errors in our own results get a public erratum. The lab is self-funded and has no ties to the authors of the work it checks.</p>
-
-<footer>Open Horizon Research Foundry · founder Muhammed Favas Thachaparamban (<a href="https://orcid.org/0009-0007-3673-9244">ORCID</a>) · data CC-BY-4.0, code Apache-2.0</footer>
+<section class="sec" id="method" aria-labelledby="method-h">
+<h2 id="method-h">How we work<svg class="mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><clipPath id="sm2"><rect width="64" height="39"/></clipPath><g clip-path="url(#sm2)"><circle cx="32" cy="37" r="9" style="fill:var(--paper);stroke:var(--accent)" stroke-width="1.3"/><path d="M32 28V46M23 37H41" style="stroke:var(--accent)" stroke-width="1.3"/></g></svg></h2>
+<ol class="flow" aria-label="How a check runs, in five steps">
+<li><b>Rule first</b><span>The test&rsquo;s rule is written down and committed before the run.</span></li>
+<li><b>Run</b><span>The tool under test produces output circuits, or we take its published ones.</span></li>
+<li class="c"><b>Check</b><span>An equivalence checker compares outputs with their inputs.</span></li>
+<li><b>Authors first</b><span>A problem in someone else&rsquo;s work goes to its authors before we publish.</span></li>
+<li><b>Publish</b><span>With the data, including the tests where nothing wins.</span></li>
+</ol>
+<ol class="steps">
+<li><span>Each test&rsquo;s rule is written down and committed before the run; three also carry a public timestamp proof. The survey (Result 5) and one addendum were not pre-registered.</span></li>
+<li><span>When a check finds a problem in someone else's work, we tell the authors first and publish their answer with the result.</span></li>
+<li><span>Errors in our own results get a public erratum.</span></li>
+<li><span>The lab is self-funded and has no ties to the authors of the work it checks.</span></li>
+</ol>
+</section>
 </main>
+
+<footer><div class="dusk"><svg class="horizon set" viewBox="0 0 1200 150" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false"><defs><radialGradient id="skys" cx="260" cy="124" r="340" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".2"/><stop offset=".45" style="stop-color:var(--accent)" stop-opacity=".06"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient></defs><rect class="sky" width="1200" height="124" fill="url(#skys)"/><g class="stars" fill="currentColor"><circle cx="389" cy="17" r="0.9" opacity="0.28"/><circle cx="643" cy="32" r="0.9" opacity="0.66"/><circle cx="258" cy="12" r="1.8" opacity="0.28"/><circle cx="109" cy="36" r="0.9" opacity="0.68"/><circle cx="757" cy="47" r="0.9" opacity="0.51"/><circle cx="476" cy="75" r="0.9" opacity="0.50"/><circle cx="160" cy="36" r="0.9" opacity="0.51"/><circle cx="672" cy="54" r="0.9" opacity="0.51"/><circle cx="767" cy="32" r="0.9" opacity="0.50"/><circle cx="743" cy="41" r="1.8" opacity="0.60"/><circle cx="559" cy="71" r="1.4" opacity="0.38"/><circle cx="953" cy="56" r="1.1" opacity="0.29"/><circle cx="360" cy="41" r="1.4" opacity="0.58"/><circle cx="346" cy="75" r="0.9" opacity="0.48"/><circle cx="198" cy="30" r="1.8" opacity="0.44"/><circle cx="1154" cy="12" r="1.4" opacity="0.40"/><circle cx="420" cy="41" r="1.8" opacity="0.28"/><circle cx="112" cy="25" r="0.9" opacity="0.28"/><circle cx="842" cy="52" r="1.8" opacity="0.38"/><circle cx="463" cy="53" r="0.9" opacity="0.67"/><circle cx="427" cy="49" r="1.8" opacity="0.28"/><circle cx="922" cy="15" r="1.1" opacity="0.43"/><circle cx="1100" cy="41" r="1.1" opacity="0.45"/><circle cx="659" cy="69" r="1.8" opacity="0.64"/><circle cx="334" cy="35" r="1.4" opacity="0.56"/><circle cx="457" cy="22" r="0.9" opacity="0.33"/></g><g class="glow" fill="none" style="stroke:var(--accent)"><circle cx="260" cy="124" r="96" stroke-width="1" opacity="0.22"/><circle cx="260" cy="124" r="138" stroke-width="1" opacity="0.14"/><circle cx="260" cy="124" r="184" stroke-width="1" opacity="0.08"/><circle cx="260" cy="124" r="236" stroke-width="1" opacity="0.045"/></g><g class="wires" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"><path d="M1200 14L260 124"/><path d="M1200 40L260 124"/><path d="M1200 66L260 124"/><path d="M1200 92L260 124"/></g><g class="gates" stroke="currentColor" stroke-width="1.1" style="fill:var(--paper)"><rect x="1093.1" y="12.1" width="25.8" height="25.8" rx="3.6"/><rect x="935.2" y="32.7" width="22.1" height="22.1" rx="3.1"/><rect x="758.7" y="55.7" width="17.9" height="17.9" rx="2.5"/><rect x="1037.4" y="41.2" width="24.5" height="24.5" rx="3.4"/><rect x="851.6" y="60.2" width="20.1" height="20.1" rx="2.8"/><rect x="1111.7" y="57.5" width="26.2" height="26.2" rx="3.7"/><rect x="981.6" y="67.2" width="23.2" height="23.2" rx="3.2"/><circle cx="824.0" cy="89.2" r="4.2" style="fill:currentColor"/><rect x="647.2" y="92.0" width="15.2" height="15.2" rx="2.1"/><circle cx="918.0" cy="101.6" r="4.7" style="fill:currentColor"/><rect x="721.5" y="99.5" width="17.0" height="17.0" rx="2.4"/></g><clipPath id="hzs"><rect x="0" y="0" width="1200" height="124"/></clipPath><g class="sun" clip-path="url(#hzs)"><g class="sun-body" fill="none" style="stroke:var(--accent)" stroke-width="2"><circle cx="260" cy="124" r="58" style="fill:var(--wash)"/><path d="M260 66V124M202 124H318"/></g></g><path d="M0 124H1200" stroke="currentColor" stroke-width="1.2"/><g stroke="currentColor" stroke-width="1" opacity=".22"><path d="M0 132H1200" stroke-dasharray="2 10"/><path d="M0 139H1200" stroke-dasharray="2 16"/><path d="M0 145H1200" stroke-dasharray="2 24"/></g></svg></div><div class="wrap">
+<p>Open Horizon Research Foundry · founder Muhammed Favas Thachaparamban (<a href="https://orcid.org/0009-0007-3673-9244">ORCID</a>) · data CC-BY-4.0, code Apache-2.0</p>
+<ul><li><a href="mailto:hi@favas.dev">Email</a></li><li><a href="https://github.com/heyfavas-cell/ohrf-results">GitHub</a></li><li><a href="https://doi.org/10.5281/zenodo.23906909">All versions</a></li><li><a href="https://www.favas.dev/">favas.dev</a></li></ul>
+</div></footer>
+
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      b.hidden = false;
+      b.setAttribute("aria-live", "polite");
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(function () {
+          b.textContent = "Copied";
+          setTimeout(function () { b.textContent = "Copy"; }, 1600);
+        });
+      });
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var links = document.querySelectorAll("nav a");
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var a = document.querySelector('nav a[href="#' + e.target.id + '"]');
+        if (e.isIntersecting) { links.forEach(function (l) { l.removeAttribute("aria-current"); }); a.setAttribute("aria-current", "location"); }
+        else { a.removeAttribute("aria-current"); }
+      });
+    }, { rootMargin: "-35% 0px -64% 0px" });
+    document.querySelectorAll("section.sec").forEach(function (s) { seen.observe(s); });
+  }
+})();
+</script>
 </body>
 </html>
