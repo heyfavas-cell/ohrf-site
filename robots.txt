@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ohrf.favas.dev/sitemap.xml

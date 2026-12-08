@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Horizon Research Foundry: checked results on quantum circuit optimizers</title>
+<meta name="description" content="Pre-registered, checked tests of quantum circuit optimizers and compilers. Every output checked for equivalence, every result published with its data, null results included.">
+<link rel="canonical" href="https://ohrf.favas.dev/">
+<meta property="og:title" content="Open Horizon Research Foundry">
+<meta property="og:description" content="We check whether quantum circuit optimizers' outputs still compute what their inputs did, and publish every result with its data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ohrf.favas.dev/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ohrf.favas.dev/#org",
+      "name": "Open Horizon Research Foundry",
+      "url": "https://ohrf.favas.dev/",
+      "email": "hi@favas.dev",
+      "founder": {"@type": "Person", "name": "Muhammed Favas Thachaparamban", "identifier": "https://orcid.org/0009-0007-3673-9244"}
+    },
+    {
+      "@type": "Dataset",
+      "name": "ohrf-results: pre-registered, verified tests of quantum compilers",
+      "description": "Six results on quantum circuit optimizers: a check of 201 published Quasar output circuits (8 reported not equivalent), a survey of 40 optimizer papers (27 state no check of any final output), an audit of Qiskit, pytket and PyZX, a pass-order search against GUOQ, one null and one failed triage test. Includes data, code and a script that recomputes every figure.",
+      "identifier": "https://doi.org/10.5281/zenodo.23906909",
+      "url": "https://github.com/heyfavas-cell/ohrf-results",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {"@id": "https://ohrf.favas.dev/#org"},
+      "keywords": ["quantum circuit optimization", "equivalence checking", "QCEC", "pre-registration", "null results", "reproducibility"],
+      "version": "3.1",
+      "datePublished": "2026-12-04"
+    }
+  ]
+}
+</script>
+<style>
+:root{--ink:#191919;--ink2:#555;--line:#e3e3e3;--blue:#257de0;--tint:#eef5fd}
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:48px 22px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px}h2{font-size:21px;margin:40px 0 12px}
+.lead{font-size:19px;color:var(--ink2);margin:0 0 22px}
+a{color:var(--blue)}
+.r{border-top:1px solid var(--line);padding:16px 0}.r h3{font-size:17px;margin:0 0 4px}.r p{margin:0;color:var(--ink2)}
+.n{display:inline-block;min-width:26px;font-weight:700;color:var(--blue)}
+.box{background:var(--tint);border-radius:10px;padding:16px 18px;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+footer{margin-top:48px;font-size:14px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+<h1>Open Horizon Research Foundry</h1>
+<p class="lead">We check whether the circuits that quantum optimizers return still compute what their inputs did. Each test has its rule fixed in advance, every output circuit is checked for equivalence with its input, and every result is published with its data, including the tests where nothing wins.</p>
+
+<div class="box"><b>In one line:</b> a shorter quantum circuit is only better if it still computes the same thing. We check that it does, and we publish what we find.</div>
+
+<h2>Results</h2>
+<div class="r"><h3><span class="n">4</span>8 of 201 published Quasar output circuits were reported not equivalent to their inputs</h3><p>We ran the equivalence checker QCEC on the 201 published input and output pairs behind the headline results of Quasar (PACMPL 2026). 193 were proven equivalent. The authors traced 7 of the 8 to an angle-printing bug and 1 to a mislabelled input file, so that one is a packaging mistake, not a wrong output. <a href="https://doi.org/10.5281/zenodo.24791045">v3.0</a></p></div>
+<div class="r"><h3><span class="n">5</span>27 of 40 recent optimizer papers state no check of their final outputs</h3><p>We read 40 papers from 2024 to 2026 that propose a circuit optimizer or synthesizer. 4 state an exact check of every output. The count is of what papers say, not a claim that any output is wrong. <a href="https://doi.org/10.5281/zenodo.24791045">v3.0</a></p></div>
+<div class="r"><h3><span class="n">6</span>A pass-order search kept 5.6% fewer CNOTs than GUOQ on small QAOA circuits</h3><p>On 24 fresh QAOA circuits of 5 to 7 qubits, at a 300 s cap: CNOT ratio 0.944 (95% interval 0.911 to 0.978), all 72 outputs checked. The gain is carried by the 5-qubit circuits. <a href="https://doi.org/10.5281/zenodo.24814892">v3.1</a></p></div>
+<div class="r"><h3><span class="n">2</span>An audit of Qiskit, pytket and PyZX found no new wrong output</h3><p>5,888 outputs from 1,472 cases. A positive control afterwards: the checker flagged 46 of 46 known-bad PyZX outputs. <a href="https://doi.org/10.5281/zenodo.23909578">v2.0</a></p></div>
+<div class="r"><h3><span class="n">1</span>Reordering existing passes did not beat GUOQ on 145 QAOA circuits (null)</h3><p>CNOT ratio 1.032 at equal time; the whole interval on the losing side. <a href="https://doi.org/10.5281/zenodo.23906910">v1.0</a></p></div>
+<div class="r"><h3><span class="n">3</span>An automated bug-triage test failed under its own rule</h3><p>The blind human grading the rule required was not done, so the test is a fail whatever the numbers. <a href="https://doi.org/10.5281/zenodo.23909578">v2.0</a></p></div>
+
+<h2>Check it yourself</h2>
+<p>Download the release and run <code>python check_results.py</code>. It needs Python 3 only, ran in 1.9 to 2.3 seconds on our laptop, and recomputes the counts above from the recorded checker answers. It does not re-run the checkers, and Result 3's cases are not public.</p>
+<table>
+<tr><td>All versions</td><td><a href="https://doi.org/10.5281/zenodo.23906909">doi.org/10.5281/zenodo.23906909</a></td></tr>
+<tr><td>Code and data</td><td><a href="https://github.com/heyfavas-cell/ohrf-results">github.com/heyfavas-cell/ohrf-results</a></td></tr>
+<tr><td>Contact</td><td><a href="mailto:hi@favas.dev">hi@favas.dev</a></td></tr>
+</table>
+
+<h2>How we work</h2>
+<p>The rule for each test is written and time-stamped before the run. When a check finds a problem in someone else's work, we tell the authors first and publish their answer with the result. Errors in our own results get a public erratum. The lab is self-funded and has no ties to the authors of the work it checks.</p>
+
+<footer>Open Horizon Research Foundry · founder Muhammed Favas Thachaparamban (<a href="https://orcid.org/0009-0007-3673-9244">ORCID</a>) · data CC-BY-4.0, code Apache-2.0</footer>
+</main>
+</body>
+</html>
