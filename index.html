@@ -31,8 +31,18 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {"@id": "https://ohrf.favas.dev/#org"},
       "keywords": ["quantum circuit optimization", "equivalence checking", "QCEC", "pre-registration", "null results", "reproducibility"],
-      "version": "3.1",
-      "datePublished": "2026-12-04"
+      "version": "3.2",
+      "datePublished": "2026-12-08"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Do Quantum Circuit Optimizer Papers Report Output Checks? A Survey of 40 Papers and a Check of 201 Published Circuits",
+      "identifier": "https://doi.org/10.5281/zenodo.24969082",
+      "url": "https://doi.org/10.5281/zenodo.24969082",
+      "author": {"@type": "Person", "name": "Muhammed Favas Thachaparamban", "identifier": "https://orcid.org/0009-0007-3673-9244"},
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-08",
+      "isBasedOn": "https://doi.org/10.5281/zenodo.24965179"
     }
   ]
 }
@@ -58,6 +68,9 @@ footer{margin-top:48px;font-size:14px;color:var(--ink2)}
 
 <div class="box"><b>In one line:</b> a shorter quantum circuit is only better if it still computes the same thing. We check that it does, and we publish what we find.</div>
 
+<h2>Paper</h2>
+<div class="r"><h3>Do Quantum Circuit Optimizer Papers Report Output Checks? A Survey of 40 Papers and a Check of 201 Published Circuits</h3><p>Preprint, December 2026. Results 4 and 5 written up with methods, threats to validity and four reporting items for optimizer papers. <a href="https://doi.org/10.5281/zenodo.24969082">doi.org/10.5281/zenodo.24969082</a></p></div>
+
 <h2>Results</h2>
 <div class="r"><h3><span class="n">4</span>8 of 201 published Quasar output circuits were reported not equivalent to their inputs</h3><p>We ran the equivalence checker QCEC on the 201 published input and output pairs behind the headline results of Quasar (PACMPL 2026). 193 were proven equivalent. The authors traced 7 of the 8 to an angle-printing bug and 1 to a mislabelled input file, so that one is a packaging mistake, not a wrong output. <a href="https://doi.org/10.5281/zenodo.24791045">v3.0</a></p></div>
 <div class="r"><h3><span class="n">5</span>27 of 40 recent optimizer papers state no check of their final outputs</h3><p>We read 40 papers from 2024 to 2026 that propose a circuit optimizer or synthesizer. 4 state an exact check of every output. The count is of what papers say, not a claim that any output is wrong. <a href="https://doi.org/10.5281/zenodo.24791045">v3.0</a></p></div>
@@ -69,6 +82,8 @@ footer{margin-top:48px;font-size:14px;color:var(--ink2)}
 <h2>Check it yourself</h2>
 <p>Download the release and run <code>python check_results.py</code>. It needs Python 3 only, ran in 1.9 to 2.3 seconds on our laptop, and recomputes the counts above from the recorded checker answers. It does not re-run the checkers, and Result 3's cases are not public.</p>
 <table>
+<tr><td>Paper</td><td><a href="https://doi.org/10.5281/zenodo.24969082">doi.org/10.5281/zenodo.24969082</a></td></tr>
+<tr><td>Latest release (v3.2)</td><td><a href="https://doi.org/10.5281/zenodo.24965179">doi.org/10.5281/zenodo.24965179</a></td></tr>
 <tr><td>All versions</td><td><a href="https://doi.org/10.5281/zenodo.23906909">doi.org/10.5281/zenodo.23906909</a></td></tr>
 <tr><td>Code and data</td><td><a href="https://github.com/heyfavas-cell/ohrf-results">github.com/heyfavas-cell/ohrf-results</a></td></tr>
 <tr><td>Contact</td><td><a href="mailto:hi@favas.dev">hi@favas.dev</a></td></tr>

@@ -2,7 +2,11 @@
 
 > A small lab that runs pre-registered, checked tests of quantum circuit optimizers and compilers. Every output circuit is checked for equivalence with its input, and every result is published with its data, null results included.
 
-## Results (release v3.1, all versions: https://doi.org/10.5281/zenodo.23906909)
+## Paper
+
+- Do Quantum Circuit Optimizer Papers Report Output Checks? A Survey of 40 Papers and a Check of 201 Published Circuits (preprint, 2026; Results 4 and 5 with methods and four reporting items for optimizer papers). https://doi.org/10.5281/zenodo.24969082
+
+## Results (release v3.2: https://doi.org/10.5281/zenodo.24965179, all versions: https://doi.org/10.5281/zenodo.23906909)
 
 - Result 4: of 201 published Quasar (PACMPL 2026) input and output pairs, 193 were proven equivalent with QCEC and 8 were reported not equivalent; the authors traced 7 to an angle-printing bug and 1 to a mislabelled input file (a packaging mistake, not a wrong output). https://doi.org/10.5281/zenodo.24791045
 - Result 5: of 40 quantum circuit optimizer papers from 2024 to 2026, 27 state no check of any final output circuit and 4 state an exact check of every output. This counts what papers say; it does not say any output is wrong. https://doi.org/10.5281/zenodo.24791045
