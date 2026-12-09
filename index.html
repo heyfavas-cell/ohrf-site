@@ -158,6 +158,8 @@ th{width:13rem;padding-right:16px;font:13px/1.5 var(--mono);color:var(--muted)}
 .steps li{counter-increment:s;display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--rule);text-wrap:pretty}
 .steps li::before{content:counter(s,decimal-leading-zero);font:13px/1.9 var(--mono);color:var(--muted)}
 .steps span{max-width:62ch}
+.status{max-width:68ch;margin:34px 0 0;padding:4px 0 4px 20px;border-left:2px solid var(--accent);text-wrap:pretty}
+.status b{font-weight:600}
 .glance{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:26px 0 0;padding:0;border-bottom:1px solid var(--rule)}
 .glance li+li{border-left:1px solid var(--rule)}
 .glance a{display:flex;flex-direction:column;height:100%;padding:4px 14px 20px;text-decoration:none}
@@ -378,6 +380,7 @@ th,td,tr:last-child th,tr:last-child td{border:0;padding:0}
 <li><span>Errors in our own results get a public erratum.</span></li>
 <li><span>The lab is self-funded and has no ties to the authors of the work it checks.</span></li>
 </ol>
+<p class="status"><b>Status, 9 December 2026.</b> On 3 November we set a rule: the lab would pause on 9 December unless two of the five groups and funders we had written to sent a real signal, such as a named use, an offer of tools or data, an invitation to re-test, or a funder saying &ldquo;apply&rdquo;. None did. The founder decided to continue anyway, because the paper only went public on 8 December, and it deserves a month to find readers before we judge the lab. The next test is on 13 January 2027. If nobody has sent a real signal by then, the lab pauses, with no second override.</p>
 </section>
 </main>
 
