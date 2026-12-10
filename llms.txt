@@ -4,21 +4,23 @@
 
 ## Paper
 
-- Do Quantum Circuit Optimizer Papers Report Output Checks? A Survey of 40 Papers and a Check of 201 Published Circuits (preprint, 2026; Results 4 and 5 with methods and four reporting items for optimizer papers). https://doi.org/10.5281/zenodo.24969082
+- [Do Quantum Circuit Optimizer Papers Report Output Checks? A Survey of 40 Papers and a Check of 201 Published Circuits](https://doi.org/10.5281/zenodo.24969082): preprint, 2026; Results 4 and 5 with methods and four reporting items for optimizer papers.
 
-## Results (release v3.2: https://doi.org/10.5281/zenodo.24965179, all versions: https://doi.org/10.5281/zenodo.23906909)
+## Results
 
-- Result 4: of 201 published Quasar (PACMPL 2026) input and output pairs, 193 were proven equivalent with QCEC and 8 were reported not equivalent; the authors traced 7 to an angle-printing bug and 1 to a mislabelled input file (a packaging mistake, not a wrong output). A newer QCEC (3.12.0, issue 1134) says 9 of the 193 are not equivalent; the counts follow the plan (release v3.2). https://doi.org/10.5281/zenodo.24791045
-- Result 5: of 40 quantum circuit optimizer papers from 2024 to 2026, 27 state no check of any final output circuit and 4 state an exact check of every output. This counts what papers say; it does not say any output is wrong. https://doi.org/10.5281/zenodo.24791045
-- Result 6: a pass-order search kept 0.944 times GUOQ's CNOT count on 24 QAOA circuits of 5 to 7 qubits (95% interval 0.911 to 0.978) at a 300 s cap, all outputs checked. https://doi.org/10.5281/zenodo.24814892
-- Result 2: an audit of Qiskit, pytket and PyZX (5,888 outputs) found no new wrong output; a positive control flagged 46 of 46 known-bad PyZX outputs, and the audit's rule counted 32 of them. https://doi.org/10.5281/zenodo.23909578
-- Result 1: reordering existing passes did not beat GUOQ on 145 QAOA circuits (null). https://doi.org/10.5281/zenodo.23906910
-- Result 3: an automated bug-triage test failed under its own rule. https://doi.org/10.5281/zenodo.23909578
+- [Release v3.2](https://doi.org/10.5281/zenodo.24965179): the current release of all results.
+- [All versions](https://doi.org/10.5281/zenodo.23906909): every release, newest first.
+- [Result 4](https://doi.org/10.5281/zenodo.24791045): of 201 published Quasar (PACMPL 2026) input and output pairs, 193 were proven equivalent with QCEC and 8 were reported not equivalent; the authors traced 7 to an angle-printing bug and 1 to a mislabelled input file (a packaging mistake, not a wrong output). A newer QCEC (3.12.0, issue 1134) says 9 of the 193 are not equivalent; the counts follow the plan (release v3.2).
+- [Result 5](https://doi.org/10.5281/zenodo.24791045): of 40 quantum circuit optimizer papers from 2024 to 2026, 27 state no check of any final output circuit and 4 state an exact check of every output. This counts what papers say; it does not say any output is wrong.
+- [Result 6](https://doi.org/10.5281/zenodo.24814892): a pass-order search kept 0.944 times GUOQ's CNOT count on 24 QAOA circuits of 5 to 7 qubits (95% interval 0.911 to 0.978) at a 300 s cap, all outputs checked.
+- [Result 2](https://doi.org/10.5281/zenodo.23909578): an audit of Qiskit, pytket and PyZX (5,888 outputs) found no new wrong output; a positive control flagged 46 of 46 known-bad PyZX outputs, and the audit's rule counted 32 of them.
+- [Result 1](https://doi.org/10.5281/zenodo.23906910): reordering existing passes did not beat GUOQ on 145 QAOA circuits (null).
+- [Result 3](https://doi.org/10.5281/zenodo.23909578): an automated bug-triage test failed under its own rule.
 
 ## Data and code
 
-- https://github.com/heyfavas-cell/ohrf-results (run `python check_results.py` to recompute the counts from the recorded checker answers)
+- [ohrf-results on GitHub](https://github.com/heyfavas-cell/ohrf-results): run `python check_results.py` to recompute the counts from the recorded checker answers.
 
 ## Contact
 
-- hi@favas.dev
+- [hi@favas.dev](mailto:hi@favas.dev)
