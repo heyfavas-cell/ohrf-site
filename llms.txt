@@ -1,6 +1,6 @@
 # Open Horizon Research Foundry
 
-> A small lab that runs checked tests of quantum circuit optimizers and compilers, with each rule fixed in advance (the survey is the exception). Every optimizer output we test is checked for equivalence with its input, and every result is published with its data, null results included.
+> A small lab that runs checked tests of quantum circuit optimizers and compilers, with each rule fixed in advance (the survey is the exception). We run an equivalence check on every optimizer output we test and say what it could not decide. Every result is published, null results included, with the data we can share.
 
 ## Paper
 
@@ -8,18 +8,18 @@
 
 ## Results
 
-- [Release v3.2](https://doi.org/10.5281/zenodo.24965179): the current release of all results.
+- [Release v3.3](https://doi.org/10.5281/zenodo.25554014): the current release of all results.
 - [All versions](https://doi.org/10.5281/zenodo.23906909): every release, newest first.
-- [Result 4](https://doi.org/10.5281/zenodo.24791045): of 201 published Quasar (PACMPL 2026) input and output pairs, 193 were proven equivalent with QCEC and 8 were reported not equivalent; the authors traced 7 to an angle-printing bug and 1 to a mislabelled input file (a packaging mistake, not a wrong output). A newer QCEC (3.12.0, issue 1134) says 9 of the 193 are not equivalent; the counts follow the plan (release v3.2).
-- [Result 5](https://doi.org/10.5281/zenodo.24791045): of 40 quantum circuit optimizer papers from 2024 to 2026, 27 state no check of any final output circuit and 4 state an exact check of every output. This counts what papers say; it does not say any output is wrong.
-- [Result 6](https://doi.org/10.5281/zenodo.24814892): a pass-order search kept 0.944 times GUOQ's CNOT count on 24 QAOA circuits of 5 to 7 qubits (95% interval 0.911 to 0.978) at a 300 s cap, all outputs checked.
-- [Result 2](https://doi.org/10.5281/zenodo.23909578): an audit of Qiskit, pytket and PyZX (5,888 outputs) found no new wrong output; a positive control flagged 46 of 46 known-bad PyZX outputs, and the audit's rule counted 32 of them.
-- [Result 1](https://doi.org/10.5281/zenodo.23906910): reordering existing passes did not beat GUOQ on 145 QAOA circuits (null).
+- [Result 4](https://doi.org/10.5281/zenodo.25554014): of 201 published Quasar (PACMPL 2026) input and output pairs, 193 were proven equivalent with QCEC and 8 were reported not equivalent; the authors traced 7 to an angle-printing bug and 1 to a mislabelled input file (a packaging mistake, not a wrong output). We re-ran 21 of the 193 with a newer QCEC (3.12.0), which fixes a tolerance flaw (issue 1134). It says 9 of them are not equivalent; our second method puts those differences at 2.4e-8 to 2.5e-7. The counts follow the plan. The authors report that all 7 pass QCEC after their fix; the lab has not yet checked the fixed files.
+- [Result 5](https://doi.org/10.5281/zenodo.25554014): of 40 quantum circuit optimizer papers from 2024 to 2026, 27 state no check of any final output circuit and 4 state an exact check of every output. The labels were made by AI models run by the founder. The 40 came from a search and are probably half or fewer of the papers that qualify, so this is not a rate for the field. 13 of the 27 argue correctness by construction. This counts what papers say, not what their code does; it does not say any output is wrong.
+- [Result 6](https://doi.org/10.5281/zenodo.24814892): a pass-order search kept 0.944 times GUOQ's CNOT count on 24 QAOA circuits of 5 to 7 qubits (95% interval 0.911 to 0.978) at a 300 s cap, all outputs checked. The gain is carried by the 5-qubit circuits, and compute was not equal (about 61 core-seconds per circuit against about 300).
+- [Result 2](https://doi.org/10.5281/zenodo.25554014): an audit of Qiskit, pytket and PyZX (5,888 outputs) found no new wrong output; of 172 differences seen in the original run, all from Qiskit, 170 match known issues and 2 are within tolerance. In a separate test on one known bug in PyZX 0.10.7, fixed in 0.10.8, QCEC flagged 46 wrong outputs, all confirmed by a second method, and the audit's rule counted 32 of them. QCEC left 2,015 outputs undecided; those were checked on one random state only, so a wrong output among them is not ruled out. Added after the release, not part of the plan (v3.3): the QCEC versions we used let very small differences pass, so we measured the 3,309 decided outputs of up to 18 qubits again without it, the larger ones by estimate. 84 differ from their input by more than the newer QCEC allows (1e-8); 81 to 84, allowing for estimation error. The largest difference is 7e-5. 76 of them are Qiskit outputs that drop a very small rotation, the pattern of a known issue (Qiskit #16864) that Qiskit's maintainers treat as within tolerance by design. The other 8 are 5 pytket, 2 PyZX and 1 Qiskit. Under the audit's own rule, none up to 10 qubits is outside tolerance; the rule was not applied to larger ones. The 530 decided outputs of 19 to 22 qubits were not measured again. The audit's counts are unchanged.
+- [Result 1](https://doi.org/10.5281/zenodo.23906910): reordering existing passes did not beat GUOQ on 145 QAOA circuits of 6 to 22 qubits (null).
 - [Result 3](https://doi.org/10.5281/zenodo.23909578): an automated bug-triage test failed under its own rule.
 
 ## Data and code
 
-- [ohrf-results on GitHub](https://github.com/heyfavas-cell/ohrf-results): run `python check_results.py` to recompute the counts from the recorded checker answers.
+- [ohrf-results on GitHub](https://github.com/heyfavas-cell/ohrf-results): run `python check_results.py` to recompute most of the counts from the recorded checker answers.
 
 ## Contact
 
